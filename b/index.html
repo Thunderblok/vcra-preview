@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veterans Community &amp; Resource Alliance — Direction B (draft)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --navy:#12284C; --ink:#0D1A30; --red:#C21F32; --red-dark:#9C1626; --mist:#EAF0F7; --line:#C9D3E0;
+  --gold:#FFBE2E; --white:#FFFFFF; --slate:#46556D;
+  --display:"Bricolage","Arial Narrow",sans-serif; --sans:"Public Sans",system-ui,sans-serif;
+  --max:1312px; --gut:clamp(20px,3vw,48px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 var(--sans)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:12px 16px;font-weight:700;z-index:10}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.d{font-family:var(--display);font-stretch:75%;font-weight:800;font-variation-settings:"opsz" 96;letter-spacing:-.01em}
+
+.crisis{background:var(--ink);color:#D5DCE8;font-size:.9375rem;line-height:1.4}
+.crisis .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.crisis strong{color:#fff}
+.crisis a{color:#fff;font-weight:700;text-underline-offset:3px}
+
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:54px;height:54px}
+.brand .name{display:flex;flex-direction:column;line-height:1}
+.brand .name b{font-size:2rem;line-height:.9;color:var(--navy)}
+.brand .name span{font-size:.8125rem;font-weight:600;color:var(--slate);margin-top:4px}
+.nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:1rem}
+.nav > a:not(.btn){text-decoration:none}
+.nav > a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:700 1.0625rem/1 var(--sans);text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-navy{background:var(--navy);color:#fff}
+.menu{display:none}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.hero-copy{grid-column:1 / span 7;padding:64px 0 150px}
+.hero h1{font-size:clamp(3.25rem,7.4vw,7.25rem);line-height:.86;margin:0 0 26px;text-wrap:balance}
+.hero p{font-size:1.25rem;line-height:1.5;color:#D7DFEC;max-width:40ch;margin:0}
+.hero-photo{grid-column:8 / span 5;position:relative;margin:0 calc(-1 * (max(0px,(100vw - var(--max)) / 2) + var(--gut))) 0 0}
+.hero-photo img{position:absolute;inset:0 0 0 0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.hero-photo figcaption{position:absolute;left:0;bottom:118px;background:var(--gold);color:var(--ink);font-size:.875rem;font-weight:600;padding:8px 12px;max-width:80%}
+
+/* task router: overlaps the hero edge */
+.router{position:relative;margin-top:-96px;z-index:2}
+.router ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(13,26,48,.45);border-top:6px solid var(--red)}
+.router li{border-right:1px solid var(--line)}
+.router li:last-child{border-right:0}
+.router a{display:block;height:100%;padding:26px 26px 28px;text-decoration:none}
+.router a:hover{background:var(--mist)}
+.router b{display:block;font-family:var(--display);font-stretch:75%;font-weight:800;font-size:2rem;line-height:1;color:var(--navy);margin-bottom:10px}
+.router a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--red)}
+.router span{display:block;font-size:1rem;line-height:1.45;color:var(--slate)}
+
+/* how it works: a real sequence */
+.how{padding:110px 0 100px}
+.how h2,.join h2,.team h2{font-size:clamp(2.5rem,4.6vw,4.25rem);line-height:.92;margin:0 0 48px;color:var(--navy);max-width:16ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--navy);padding-top:22px}
+.steps li::before{content:counter(s);display:block;font:800 5.5rem/0.8 var(--display);font-stretch:75%;color:var(--red);margin-bottom:22px}
+.steps h3{font-size:1.5rem;line-height:1.2;margin:0 0 10px;font-weight:700}
+.steps p{margin:0;color:var(--slate)}
+.topics{margin-top:72px;padding:28px 32px;background:var(--mist);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
+.topics h3{margin:0;font-size:1rem;font-weight:700;flex-basis:100%}
+.topics a{font:800 1.75rem/1.1 var(--display);font-stretch:75%;color:var(--navy);text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--red)}
+
+/* give: the red field */
+.give{background:var(--red);color:#fff;padding:100px 0}
+.give .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.give-copy{grid-column:1 / span 6}
+.give h2{font-size:clamp(3rem,6vw,6rem);line-height:.86;margin:0 0 28px}
+.give-copy p{font-size:1.1875rem;max-width:42ch;color:#FBE3E6;margin:0 0 16px}
+.give-copy .fine{font-size:.9375rem;color:#F6C9CF}
+.gift{grid-column:8 / span 5;background:#fff;color:var(--ink);padding:30px 30px 32px;border-radius:4px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:1rem;margin-bottom:10px;padding:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--mist);padding:5px;border-radius:6px;margin-bottom:24px}
+.tabs input,.amt input{position:absolute;opacity:0;width:1px;height:1px}
+.tabs label{display:flex;align-items:center;justify-content:center;min-height:50px;font-weight:700;border-radius:4px;cursor:pointer;color:var(--slate)}
+.tabs input:checked + label{background:var(--navy);color:#fff}
+.tabs input:focus-visible + label,.amt input:focus-visible + label{outline:4px solid var(--gold);outline-offset:2px}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.amt label{display:flex;align-items:center;justify-content:center;min-height:58px;border:2px solid var(--line);border-radius:4px;font:800 1.75rem/1 var(--display);font-stretch:75%;color:var(--navy);cursor:pointer}
+.amt input:checked + label{border-color:var(--navy);background:var(--navy);color:#fff}
+.impact{min-height:3.1em;font-size:1rem;line-height:1.5;margin:18px 0 18px;color:var(--slate)}
+.impact b{color:var(--ink)}
+.gift .btn{width:100%;min-height:60px;font-size:1.1875rem}
+.gift .note{font-size:.8125rem;color:var(--slate);margin:12px 0 0;line-height:1.45}
+
+/* team */
+.team{padding:110px 0}
+.team .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.team-head{grid-column:1 / span 4}
+.team-head p{color:var(--slate);margin:0;max-width:32ch}
+.team h2{margin-bottom:24px}
+.people{grid-column:6 / span 7;display:grid;gap:0;list-style:none;margin:0;padding:0}
+.people li{display:grid;grid-template-columns:132px 1fr;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.people li:first-child{border-top:1px solid var(--line)}
+.people img{width:132px;height:132px;object-fit:cover;object-position:50% 25%;border-radius:4px}
+.people h3{margin:0;font:800 2rem/1 var(--display);font-stretch:75%;color:var(--navy)}
+.people .role{margin:4px 0 6px;font-weight:700;font-size:1rem}
+.people p{margin:0;font-size:1rem;color:var(--slate)}
+
+/* join */
+.join{background:var(--mist)}
+.join .split{display:grid;grid-template-columns:1fr 1fr;max-width:none}
+.join figure{margin:0;min-height:560px;position:relative}
+.join figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.join-list{padding:90px var(--gut) 90px 64px;max-width:700px}
+.join-list ul{list-style:none;margin:0;padding:0}
+.join-list li{padding:22px 0;border-top:2px solid var(--navy)}
+.join-list h3{margin:0 0 6px;font:800 2.25rem/1 var(--display);font-stretch:75%}
+.join-list h3 a{color:var(--navy);text-decoration:none}
+.join-list h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.join-list p{margin:0;color:var(--slate);max-width:46ch}
+
+.foot{background:var(--ink);color:#C7D0DF;padding:64px 0 36px;font-size:.9375rem}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.foot .brandf{display:flex;gap:16px;align-items:flex-start}
+.foot .brandf img{width:68px;height:68px}
+.foot .brandf p{margin:0;max-width:40ch}
+.foot .brandf b{display:block;color:#fff;font-size:1.0625rem}
+.foot h2{font-size:.9375rem;color:#fff;margin:0 0 8px}
+.foot ul{list-style:none;margin:0;padding:0;line-height:1.9}
+.foot a{color:#fff}
+.foot .bar{grid-column:1 / -1;border-top:1px solid #2A3B57;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.foot .bar strong{color:#fff}
+
+@media (max-width:960px){
+  .crisis .wrap > span:last-child{display:none}
+  .nav > a:not(.btn){display:none}
+  .nav .btn-navy{display:none}
+  .menu{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:2px solid var(--navy);border-radius:4px;background:#fff;color:var(--navy);font:700 1rem/1 var(--sans)}
+  .nav{gap:8px}
+  .brand .name span{display:none}
+  .brand img{width:46px;height:46px}
+  .top .wrap{min-height:72px}
+  .hero .wrap{display:block}
+  .hero-copy{padding:36px 0 32px}
+  .hero h1{font-size:clamp(3.1rem,15vw,5rem)}
+  .hero p{font-size:1.125rem}
+  .hero-photo{display:none}
+  .router{margin-top:0;background:var(--navy);padding-bottom:28px}
+  .router ul{grid-template-columns:1fr;border-top-width:5px}
+  .router li{border-right:0;border-bottom:1px solid var(--line)}
+  .router a{padding:16px 18px 17px}
+  .router b{font-size:1.625rem;margin-bottom:4px}
+  .router span{font-size:.9375rem}
+  .how{padding:72px 0}
+  .steps{grid-template-columns:1fr;gap:32px}
+  .steps li::before{font-size:4rem}
+  .topics{padding:22px 20px}
+  .topics a{font-size:1.5rem}
+  .give{padding:72px 0}
+  .give .wrap,.team .wrap{display:block}
+  .gift{margin-top:36px;padding:22px 18px 24px}
+  .team{padding:72px 0}
+  .team-head{margin-bottom:28px}
+  .people li{grid-template-columns:88px 1fr;gap:16px}
+  .people img{width:88px;height:88px}
+  .people h3{font-size:1.625rem}
+  .join .split{grid-template-columns:1fr}
+  .join figure{min-height:300px}
+  .join-list{padding:56px var(--gut)}
+  .foot .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div role="note" style="position:relative;z-index:9999;background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Preview draft for VCRA review. This is not the official VCRA website. Sample text and layout are not final. <a href="../" style="color:#fff;text-decoration:underline">Back to all three designs</a></div>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="crisis" role="region" aria-label="Veterans Crisis Line">
+  <div class="wrap">
+    <span><strong>Veterans Crisis Line.</strong> Dial <a href="tel:988">988, then press 1</a>. Or text <a href="sms:838255">838255</a>.</span>
+    <span>Free, confidential, open every hour of every day.</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/vcra-seal.png" alt="" width="54" height="54"><span class="name"><b class="d">VCRA</b><span>Veterans Community &amp; Resource Alliance</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">Get help</a>
+      <a href="#how">Programs</a>
+      <a href="#join">Events</a>
+      <a href="#team">About</a>
+      <a class="btn btn-red" href="#give">Give</a>
+      <button class="menu" type="button" aria-expanded="false">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="h1" class="d">Help for South Florida veterans, from veterans.</h1>
+        <p>Claims, benefits, housing, work and family support across Miami-Dade, Broward, Palm Beach and Monroe counties. Tell us what you need; a fellow veteran takes it from there.</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/paperwork.jpg" width="1600" height="1067" alt="An older couple reviews and signs documents at a kitchen table with a helper.">
+      </figure>
+    </div>
+  </section>
+
+  <nav class="router" aria-label="What brings you here">
+    <div class="wrap">
+      <ul>
+        <li><a href="#how"><b>I need help</b><span>VA claims, benefits, housing, jobs or legal questions</span></a></li>
+        <li><a href="#give"><b>I want to give</b><span>Once or every month, from $15</span></a></li>
+        <li><a href="#join"><b>My business can sponsor</b><span>Back local events and outreach</span></a></li>
+        <li><a href="#join"><b>I want to volunteer</b><span>Breakfasts, galas, rides and outreach</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="d">How getting help works</h2>
+      <ol class="steps">
+        <li><h3>Call or send a message</h3><p>Call <a href="tel:+13056139430">(305) 613-9430</a> or write to us. Say what you need in your own words.</p></li>
+        <li><h3>Talk with a fellow veteran</h3><p>Someone on our veteran-led team listens and works out the next step with you.</p></li>
+        <li><h3>Get guidance or an introduction</h3><p>We walk you through claims and benefits, or connect you with a partner we trust.</p></li>
+      </ol>
+      <div class="topics">
+        <h3>Ask us about</h3>
+        <a href="#">VA medical claims</a><a href="#">Benefits and healthcare</a><a href="#">Home loans and finances</a><a href="#">Education and jobs</a><a href="#">Legal referrals</a><a href="#">Family and caregiver support</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="give" id="give" aria-labelledby="give-h">
+    <div class="wrap">
+      <div class="give-copy">
+        <h2 id="give-h" class="d">Stand with veterans who still need a battle buddy.</h2>
+        <p>Your support goes straight into local outreach led by veterans who live here, know the VA system firsthand, and serve face to face.</p>
+        <p class="fine">Tax status, EIN and receipt wording: VCRA to confirm before launch.</p>
+      </div>
+      <form class="gift" action="#" onsubmit="return false" aria-label="Donation">
+        <fieldset>
+          <legend>How often?</legend>
+          <div class="tabs">
+            <div><input type="radio" name="f" id="f-m" value="month" checked><label for="f-m">Monthly</label></div>
+            <div><input type="radio" name="f" id="f-o" value="once"><label for="f-o">One time</label></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Amount</legend>
+          <div class="amts" id="amts"></div>
+        </fieldset>
+        <p class="impact" id="impact" aria-live="polite"></p>
+        <button class="btn btn-navy" id="go" type="submit">Give</button>
+        <p class="note">Secure checkout on PayPal; cards accepted without an account. (Payment link to be connected.)</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="team" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="team-head">
+        <h2 id="team-h" class="d">100% veteran-led</h2>
+        <p>Decades of military service and VA experience, put to work for neighbors who served.</p>
+      </div>
+      <ul class="people">
+        <li><img src="assets/fermin.jpg" alt="Fermin Jimenez" width="132" height="132" loading="lazy"><div><h3>Fermin Jimenez</h3><p class="role">Founder and CEO</p><p>Retired U.S. Army Senior NCO and Operation Iraqi Freedom veteran. 21 years with the Department of Veterans Affairs.</p></div></li>
+        <li><img src="assets/janette.jpg" alt="Janette Chandler" width="132" height="132" loading="lazy"><div><h3>Janette Chandler</h3><p class="role">Outreach Director and Events Coordinator</p><p>U.S. Navy Retired Chief Petty Officer, 20 years of service.</p></div></li>
+        <li><img src="assets/juan.jpg" alt="Juan C. Jimenez" width="132" height="132" loading="lazy"><div><h3>Juan C. Jimenez</h3><p class="role">Vice Chair and COO</p><p>U.S. Army, 1992 to 2001, Staff Sergeant (E-6).</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="split">
+      <figure><img src="assets/volunteer.jpg" width="1600" height="977" alt="A smiling volunteer in a blue volunteer T-shirt outdoors." loading="lazy"></figure>
+      <div class="join-list">
+        <h2 id="join-h" class="d">Join the alliance</h2>
+        <ul>
+          <li><h3><a href="#">Volunteer</a></h3><p>Serve beside fellow veterans and neighbors at breakfasts, galas, motorcycle runs and outreach.</p></li>
+          <li><h3><a href="#">Sponsor</a></h3><p>Fund the work as a business or individual, with recognition at events and on this site.</p></li>
+          <li><h3><a href="#">Attend</a></h3><p>Come to a breakfast, lunch, gala dinner dance or motorcycle run. Bring your questions.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brandf"><img src="assets/vcra-seal.png" alt="VCRA seal" width="68" height="68"><p><b>Veterans Community &amp; Resource Alliance, Inc.</b>Supporting veterans and families across Miami-Dade, Broward, Palm Beach and Monroe counties.</p></div>
+    <div><h2>Contact</h2><ul><li><a href="tel:+13056139430">(305) 613-9430</a></li><li>Miramar, Florida</li></ul></div>
+    <div><h2>Take part</h2><ul><li><a href="#give">Give</a></li><li><a href="#join">Volunteer</a></li><li><a href="#join">Sponsor</a></li></ul></div>
+    <div class="bar"><span><strong>Veterans Crisis Line:</strong> dial <a href="tel:988">988, then press 1</a>, or text <a href="sms:838255">838255</a>.</span><span>Direction B mockup. Draft proposal, not a live site.</span></div>
+  </div>
+</footer>
+
+<script>
+const tiers=[[15,"educational materials and follow-up support for veterans working through VA medical claims"],[35,"free veteran breakfasts and lunches with on-site guidance and peer connection"],[75,"galas and motorcycle runs that widen outreach and family support"],[150,"partnerships and advocacy that keep support open all year"],[300,"community programs serving veterans throughout South Florida"],[500,"mentorship, engagement and leadership for the years ahead"]];
+document.getElementById('amts').innerHTML=tiers.map((t,i)=>`<div class="amt"><input type="radio" name="a" id="a${i}" value="${t[0]}" ${i===1?'checked':''}><label for="a${i}">$${t[0]}</label></div>`).join('');
+function upd(){const f=document.querySelector('input[name=f]:checked').value;const i=[...document.querySelectorAll('input[name=a]')].findIndex(x=>x.checked);const t=tiers[i];
+document.getElementById('impact').innerHTML=`<b>$${t[0]}${f==='month'?' a month':''}</b> helps fund ${t[1]}.`;
+document.getElementById('go').textContent=`Give $${t[0]} ${f==='month'?'monthly':'once'}`;}
+document.querySelector('.gift').addEventListener('change',upd);upd();
+</script>
+</body>
+</html>
