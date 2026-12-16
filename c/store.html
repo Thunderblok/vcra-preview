@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store — VCRA Direction C (draft)</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --napkin:#FFF8EA; --kraft:#E5C894; --kraft-deep:#C9A464; --espresso:#2B1A12; --roast:#5B4334;
+  --navy:#1B2B4B; --red:#B3202E; --red-dark:#901A25; --yolk:#F6BE3A; --paper:#FFFFFF;
+  --display:"Fraunces",Georgia,serif; --sans:"Libre Franklin",system-ui,sans-serif;
+  --max:1300px; --gut:clamp(20px,3vw,44px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--napkin);color:var(--espresso);font:400 1.125rem/1.6 var(--sans)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:12px 16px;z-index:10}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.f{font-family:var(--display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+
+.crisis{background:var(--navy);color:#DCE3F0;font-size:.9375rem;line-height:1.4}
+.crisis .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;text-align:center}
+.crisis strong{color:#fff;font-weight:600}
+.crisis a{color:#fff;font-weight:700;text-underline-offset:3px}
+
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:58px;height:58px}
+.brand span{font:600 1.1875rem/1.1 var(--display);font-variation-settings:"SOFT" 100,"opsz" 24;max-width:17ch}
+.nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:1rem}
+.nav > a:not(.btn){text-decoration:none}
+.nav > a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--yolk);text-decoration-thickness:4px;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:700 1.0625rem/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{border-color:var(--espresso);color:var(--espresso)}
+.menu{display:none}
+
+/* hero with a pinned-up collage */
+.hero .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding-top:20px;padding-bottom:84px}
+.hero-copy{grid-column:1 / span 6}
+.hero h1{font-weight:700;font-size:clamp(3.25rem,6.6vw,6.5rem);line-height:.95;letter-spacing:-.025em;margin:0 0 26px;text-wrap:balance}
+.hero p{font-size:1.25rem;line-height:1.55;max-width:34ch;margin:0 0 32px;color:var(--roast)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.board{grid-column:7 / span 6;position:relative;height:620px}
+.print{position:absolute;margin:0;background:var(--paper);padding:12px 12px 14px;box-shadow:0 1px 1px rgba(43,26,18,.12),0 14px 30px -12px rgba(43,26,18,.38)}
+.print img{width:100%;height:100%;object-fit:cover}
+.print figcaption{font:italic 500 1rem/1.3 var(--display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 14;padding:10px 4px 0;color:var(--roast)}
+.print::before{content:"";position:absolute;width:120px;height:30px;top:-14px;left:50%;margin-left:-60px;background:rgba(229,200,148,.82);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(43,26,18,.08)}
+.p1{left:6%;top:0;width:84%;height:430px;transform:rotate(-1.6deg)}
+.p1 .ph{height:350px}
+.p1 figcaption{text-align:right;padding-right:8px}
+.p2{left:-5%;top:300px;width:46%;height:300px;transform:rotate(3deg);z-index:2}
+.p2 .ph{height:222px}
+.note{position:absolute;right:2%;top:400px;width:230px;padding:22px 22px 24px;background:var(--yolk);transform:rotate(-2.5deg);box-shadow:0 12px 24px -14px rgba(43,26,18,.5);z-index:3;font:italic 500 1.3125rem/1.3 var(--display);font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 36}
+.note small{display:block;margin-top:10px;font:600 .8125rem/1.35 var(--sans);font-style:normal}
+
+/* menu board */
+.menuboard{background:var(--navy);color:#F4EEDF;padding:100px 0 110px;position:relative}
+.menuboard .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.mb-main{grid-column:1 / span 7}
+.menuboard h2{font-weight:600;font-size:clamp(2.5rem,4.6vw,4.25rem);line-height:1;margin:0 0 14px;color:#fff}
+.mb-lead{margin:0 0 40px;color:#C9D2E3;max-width:44ch}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;align-items:baseline;gap:12px;padding:14px 0;font:500 1.5rem/1.25 var(--display);font-variation-settings:"SOFT" 100,"opsz" 36}
+.items li::after{content:"";order:2;flex:1;border-bottom:2px dotted rgba(244,238,223,.45);transform:translateY(-6px)}
+.items .what{order:1}
+.items .price{order:3;font:700 1rem/1 var(--sans);color:var(--yolk);letter-spacing:.01em}
+.mb-side{grid-column:9 / span 4}
+.mb-side h3{font:600 1.5rem/1.2 var(--display);font-variation-settings:"SOFT" 100,"opsz" 36;margin:6px 0 18px;color:#fff}
+.cal{list-style:none;margin:0 0 28px;padding:0}
+.cal li{padding:14px 0;border-top:1px solid rgba(244,238,223,.25)}
+.cal b{display:block;font-weight:700;color:#fff}
+.cal span{color:#C9D2E3;font-size:1rem}
+.mb-side .confirm{font:italic 500 1.0625rem/1.4 var(--display);color:var(--yolk)}
+
+/* help */
+.help{padding:110px 0}
+.help .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.help-photo{grid-column:1 / span 5;margin:0;background:#fff;padding:12px 12px 16px;transform:rotate(-1.2deg);box-shadow:0 14px 30px -14px rgba(43,26,18,.38)}
+.help-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.help-photo figcaption{font:italic 500 1rem/1.3 var(--display);padding:10px 4px 0;color:var(--roast)}
+.help-list{grid-column:7 / span 6}
+.help h2,.give h2,.shop h2{font-weight:700;font-size:clamp(2.5rem,4.4vw,4rem);line-height:1;letter-spacing:-.02em;margin:0 0 18px}
+.help-list > p{margin:0 0 30px;color:var(--roast);max-width:40ch}
+.asks{list-style:none;margin:0;padding:0}
+.asks li{padding:18px 0;border-top:2px solid var(--espresso)}
+.asks h3{margin:0 0 4px;font:600 1.625rem/1.2 var(--display);font-variation-settings:"SOFT" 100,"opsz" 36}
+.asks p{margin:0;color:var(--roast);font-size:1.0625rem}
+.call{margin-top:26px;font-weight:600}
+
+/* give: an order ticket */
+.give{background:var(--kraft);padding:100px 0;position:relative}
+.give .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.give-copy{grid-column:1 / span 5}
+.give-copy p{color:#3E2A1D;max-width:38ch;margin:0 0 16px}
+.give-copy .fine{font-size:.9375rem}
+.ticket{grid-column:7 / span 6;background:var(--paper);padding:36px 34px 34px;position:relative;box-shadow:0 18px 36px -20px rgba(43,26,18,.5)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:radial-gradient(circle at 10px 10px,transparent 0 6px,var(--paper) 6.5px) -10px 0/20px 20px repeat-x}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:700;margin-bottom:10px;padding:0}
+.freq{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--espresso);border-radius:999px;padding:4px;margin-bottom:24px;min-width:300px}
+.freq input,.amt input{position:absolute;opacity:0;width:1px;height:1px}
+.freq label{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.freq input:checked + label{background:var(--espresso);color:#fff}
+.freq input:focus-visible + label,.amt input:focus-visible + label{outline:3px solid var(--navy);outline-offset:2px}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amt label{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;border:2px solid #E7DCC6;border-radius:14px;cursor:pointer;background:var(--napkin)}
+.amt b{font:700 1.75rem/1 var(--display);font-variation-settings:"SOFT" 100,"opsz" 36}
+.amt span{font-size:.8125rem;font-weight:600;color:var(--roast);margin-top:4px}
+.amt input:checked + label{border-color:var(--red);background:#fff;box-shadow:inset 0 0 0 1px var(--red)}
+.impact{min-height:3.2em;margin:20px 0;font:italic 500 1.25rem/1.4 var(--display);font-variation-settings:"SOFT" 100,"opsz" 24}
+.ticket .btn{width:100%;min-height:60px;font-size:1.1875rem}
+.ticket .note2{font-size:.8125rem;color:var(--roast);margin:12px 0 0;line-height:1.45;text-align:center}
+
+/* coffee & tea */
+.shop{padding:100px 0 110px}
+.shop .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.crest{grid-column:2 / span 4;margin:0;background:#fff;border-radius:50%;padding:18px;box-shadow:0 18px 36px -24px rgba(43,26,18,.6)}
+.crest img{border-radius:50%}
+.shop-copy{grid-column:7 / span 5}
+.shop-copy p{color:var(--roast);margin:0 0 16px;max-width:40ch}
+.shop-copy .tag{display:inline-block;font:italic 500 1.0625rem/1.3 var(--display);background:var(--yolk);padding:6px 12px;transform:rotate(-1.5deg);margin-bottom:22px}
+
+.foot{background:var(--espresso);color:#E6D9C3;padding:70px 0 36px;font-size:.9375rem}
+.foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.foot .fb{display:flex;gap:16px;align-items:flex-start}
+.foot .fb img{width:70px;height:70px}
+.foot .fb p{margin:0;max-width:40ch}
+.foot .fb b{display:block;color:#fff;font:600 1.25rem/1.25 var(--display);margin-bottom:6px}
+.foot h2{font-size:.9375rem;color:#fff;margin:0 0 8px}
+.foot ul{list-style:none;margin:0;padding:0;line-height:1.9}
+.foot a{color:#fff}
+.foot .bar{grid-column:1 / -1;border-top:1px solid rgba(230,217,195,.2);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.foot .bar strong{color:#fff}
+
+@media (max-width:960px){
+  .crisis .wrap{justify-content:flex-start;text-align:left}
+  .crisis .wrap > span:last-child{display:none}
+  .nav > a:not(.btn){display:none}
+  .menu{display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border:2px solid var(--espresso);border-radius:999px;background:transparent;color:var(--espresso);font:700 1rem/1 var(--sans)}
+  .nav{gap:8px}
+  .brand span{display:none}
+  .brand img{width:50px;height:50px}
+  .top .wrap{padding-top:12px;padding-bottom:12px}
+  .hero .wrap,.menuboard .wrap,.help .wrap,.give .wrap,.shop .wrap{display:block}
+  .hero .wrap{padding-top:12px;padding-bottom:64px}
+  .hero h1{font-size:clamp(3rem,14vw,4.5rem)}
+  .hero p{font-size:1.125rem;margin-bottom:24px}
+  .ctas .btn{flex:1 1 auto}
+  .board{height:420px;margin-top:44px}
+  .p1{left:2%;width:92%;height:330px}
+  .p1 .ph{height:262px}
+  .p2{display:none}
+  .note{right:0;top:290px;width:200px;font-size:1.125rem;padding:16px 16px 18px}
+  .menuboard{padding:72px 0}
+  .items li{font-size:1.25rem}
+  .mb-side{margin-top:48px}
+  .help{padding:72px 0}
+  .help-photo{max-width:420px;margin:0 auto 44px}
+  .give{padding:72px 0}
+  .ticket{margin-top:36px;padding:28px 18px 26px}
+  .freq{min-width:0;width:100%}
+  .shop{padding:72px 0}
+  .crest{max-width:280px;margin:0 auto 36px}
+  .foot .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media(max-width:900px){
+ .mast .wrap,.top .wrap{flex-wrap:wrap}
+ .nav{display:flex;flex-wrap:wrap;gap:12px 18px;width:100%;padding-bottom:12px}
+ .nav a:not(.btn){display:inline-flex!important}
+ .nav .menu{display:none!important}
+}
+@media(max-width:420px){.nav{font-size:.85rem}.nav .btn{min-height:42px;padding:0 14px}}
+
+/* Preview subpages */
+.subhero{background:#E5C894;padding:clamp(60px,8vw,112px) 0}
+.eyebrow{font:700 .85rem/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#2B1A12;margin:0 0 16px}
+.subhero h1{font:700 clamp(3rem,6vw,5.8rem)/1 var(--display);letter-spacing:-.025em;max-width:13ch;margin:0 0 22px;color:#2B1A12}
+.subhero p:last-child{max-width:62ch;font-size:1.18rem;margin:0}
+.subsection{padding:clamp(56px,7vw,100px) 0}
+.subsection.alt{background:#E5C894}
+.subsection h2{font:700 clamp(2rem,3.5vw,3.4rem)/1.1 var(--display);margin:0 0 24px;color:#2B1A12}
+.subsection p{max-width:68ch}
+.subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tier,.benefit,.product{background:#FFF8EA;border:1px solid rgba(22,33,58,.22);padding:26px}
+.tier{border-top:6px solid #B3202E}
+.tier h3,.product h3{font:700 1.55rem/1.15 var(--display);margin:0 0 12px}
+.tier .amount{font:700 1.35rem/1.3 var(--sans);color:#2B1A12;margin:0 0 12px}
+.sample{font:.85rem/1.4 var(--sans);color:#2B1A12;display:block}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;list-style:none;padding:0}
+.benefit{font-size:1.05rem}
+.logo-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.logo-slot{display:grid;place-items:center;min-height:130px;border:2px dashed #2B1A12;background:#FFF8EA;font:600 .95rem/1.3 var(--sans);text-align:center;padding:12px}
+.contact-form{max-width:640px;display:grid;gap:18px}
+.contact-form label{font:600 1rem/1.4 var(--sans);display:grid;gap:7px}
+.contact-form input,.contact-form textarea{width:100%;padding:13px;border:2px solid #2B1A12;border-radius:3px;font:1rem/1.4 var(--sans);background:#fff;color:#111}
+.contact-form textarea{min-height:130px}
+.contact-form button{justify-self:start}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product figure{margin:0 0 20px}
+.product .mock-stage{height:260px;background:#E5C894;display:grid;place-items:center;overflow:hidden}
+.product .mock{position:relative;background:#f8f4eb;border:3px solid #2B1A12;box-shadow:7px 10px 0 rgba(0,0,0,.12);display:grid;place-items:center}
+.product .mock img{width:70%;max-height:80%;object-fit:contain}
+.product .bag{width:145px;height:192px;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.product .tin{width:145px;height:170px;border-radius:13px 13px 18px 18px}
+.product .mug{width:150px;height:130px;border-radius:8px 8px 42px 42px}
+.product .mug:after{content:"";position:absolute;left:100%;top:20px;width:42px;height:58px;border:12px solid #2B1A12;border-left:0;border-radius:0 30px 30px 0}
+.product .shirt{width:210px;height:188px;clip-path:polygon(18% 0,35% 0,42% 13%,58% 13%,65% 0,82% 0,100% 24%,85% 38%,78% 30%,78% 100%,22% 100%,22% 30%,15% 38%,0 24%)}
+.product figcaption{font:.85rem/1.4 var(--sans);margin-top:12px}
+.product .price{font:700 1rem/1.4 var(--sans);margin:0 0 18px}
+.product .soon{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #2B1A12;font:700 .9rem/1 var(--sans);color:#2B1A12;cursor:not-allowed}
+.confirm{font-weight:700}
+@media(max-width:900px){.subgrid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.subgrid,.product-grid,.benefits{grid-template-columns:1fr}.logo-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.subhero h1{font-size:3rem}}
+</style></head><body>
+<div role="note" style="position:relative;z-index:9999;background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center">Preview draft for VCRA review. This is not the official VCRA website. Sample text and layout are not final. <a href="../" style="color:#fff;text-decoration:underline">Back to all three designs</a></div>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="crisis" role="region" aria-label="Veterans Crisis Line">
+  <div class="wrap">
+    <span>Need to talk to someone now? <strong>Veterans Crisis Line:</strong> dial <a href="tel:988">988, then press 1</a>, or text <a href="sms:838255">838255</a>.</span>
+    <span>Free and confidential.</span>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/vcra-seal.png" alt="" width="58" height="58"><span>Veterans Community &amp; Resource Alliance</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#help">Get help</a>
+      <a href="index.html#table">Events</a>
+      <a href="index.html#shop">Coffee &amp; Tea</a>
+      <a href="#">About</a>
+      <a class="btn btn-red" href="index.html#give">Give</a>
+      <a href="sponsor.html">Sponsors</a>
+      <a href="store.html">Store</a>
+      
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="subhero"><div class="wrap"><p class="eyebrow">Coming soon</p><h1>VCRA Coffee &amp; Tea</h1><p>A preview of coffee, tea, and logo goods. Product details and prices are still being prepared.</p></div></section>
+<section class="subsection" aria-labelledby="products"><div class="wrap"><h2 id="products">Preview the collection</h2><div class="product-grid"><article class="product"><figure><div class="mock-stage"><div class="mock bag"><img src="assets/vcra-coffee-tea-crest.png" alt="VCRA Coffee &amp; Tea crest on a sample whole-bean coffee mockup"></div></div><figcaption>Sample product image</figcaption></figure><h3>Whole-bean coffee</h3><p class="price">Price coming soon</p><button class="soon" type="button" disabled>Shop opens soon</button></article><article class="product"><figure><div class="mock-stage"><div class="mock bag"><img src="assets/vcra-coffee-tea-crest.png" alt="VCRA Coffee &amp; Tea crest on a sample ground coffee mockup"></div></div><figcaption>Sample product image</figcaption></figure><h3>Ground coffee</h3><p class="price">Price coming soon</p><button class="soon" type="button" disabled>Shop opens soon</button></article><article class="product"><figure><div class="mock-stage"><div class="mock tin"><img src="assets/vcra-coffee-tea-crest.png" alt="VCRA Coffee &amp; Tea crest on a sample tea tin mockup"></div></div><figcaption>Sample product image</figcaption></figure><h3>Tea tin</h3><p class="price">Price coming soon</p><button class="soon" type="button" disabled>Shop opens soon</button></article><article class="product"><figure><div class="mock-stage"><div class="mock mug"><img src="assets/vcra-coffee-tea-crest.png" alt="VCRA Coffee &amp; Tea crest on a sample vcra mug mockup"></div></div><figcaption>Sample product image</figcaption></figure><h3>VCRA mug</h3><p class="price">Price coming soon</p><button class="soon" type="button" disabled>Shop opens soon</button></article><article class="product"><figure><div class="mock-stage"><div class="mock shirt"><img src="assets/vcra-coffee-tea-crest.png" alt="VCRA Coffee &amp; Tea crest on a sample vcra t-shirt mockup"></div></div><figcaption>Sample product image</figcaption></figure><h3>VCRA T-shirt</h3><p class="price">Price coming soon</p><button class="soon" type="button" disabled>Shop opens soon</button></article></div><p class="confirm">Every purchase supports VCRA programs. [VCRA to confirm]</p></div></section>
+<!-- Shopify Buy Button embed goes here later, after VCRA approves products and checkout. -->
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fb"><img src="assets/vcra-seal.png" alt="VCRA seal" width="70" height="70"><p><b>Veterans Community &amp; Resource Alliance, Inc.</b>Supporting veterans and families across Miami-Dade, Broward, Palm Beach and Monroe counties.</p></div>
+    <div><h2>Contact</h2><ul><li><a href="tel:+13056139430">(305) 613-9430</a></li><li>Miramar, Florida</li></ul></div>
+    <div><h2>Take part</h2><ul><li><a href="index.html#give">Give</a></li><li><a href="#">Volunteer</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="index.html#table">Events</a></li></ul></div>
+    <div class="bar"><span><strong>Veterans Crisis Line:</strong> dial <a href="tel:988">988, then press 1</a>, or text <a href="sms:838255">838255</a>.</span><span>Direction C mockup. Draft proposal, not a live site.</span></div>
+  </div>
+</footer>
+</body></html>

@@ -155,6 +155,14 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 }
 @media (max-width:420px){.brand span{font-size:0;max-width:none}.brand span::after{content:"VCRA";font-size:1.125rem;letter-spacing:.04em}.crisis{font-size:.8125rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media(max-width:900px){
+ .mast .wrap,.top .wrap{flex-wrap:wrap}
+ .nav{display:flex;flex-wrap:wrap;gap:12px 18px;width:100%;padding-bottom:12px}
+ .nav a:not(.btn){display:inline-flex!important}
+ .nav .menu{display:none!important}
+}
+@media(max-width:420px){.nav{font-size:.85rem}.nav .btn{min-height:42px;padding:0 14px}}
 </style>
 </head>
 <body>
@@ -177,6 +185,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
       <a href="#">Events</a>
       <a href="#people">About</a>
       <a class="btn btn-give" href="#give">Give</a>
+      <a href="sponsor.html">Sponsors</a>
+      <a href="store.html">Store</a>
       <button class="menu" type="button" aria-expanded="false">Menu</button>
     </nav>
   </div>
@@ -283,7 +293,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   <div class="wrap">
     <div class="f1"><img src="assets/vcra-seal.png" alt="VCRA seal" width="72" height="72"><p>Veterans Community &amp; Resource Alliance, Inc. Supporting veterans and families across Miami-Dade, Broward, Palm Beach and Monroe counties.</p></div>
     <div class="f2"><h2>Contact</h2><ul><li><a href="tel:+13056139430">(305) 613-9430</a></li><li>Miramar, Florida</li></ul></div>
-    <div class="f3"><h2>Take part</h2><ul><li><a href="#give">Give</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Sponsor</a></li><li><a href="#">Events</a></li></ul></div>
+    <div class="f3"><h2>Take part</h2><ul><li><a href="#give">Give</a></li><li><a href="#">Volunteer</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="#">Events</a></li></ul></div>
     <div class="fcrisis"><span><strong>Veterans Crisis Line:</strong> dial <a href="tel:988">988, then press 1</a>, or text <a href="sms:838255">838255</a>.</span><span>Direction A mockup. Draft proposal, not a live site.</span></div>
   </div>
 </footer>

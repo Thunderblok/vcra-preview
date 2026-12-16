@@ -174,6 +174,14 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
   .foot .wrap{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media(max-width:900px){
+ .mast .wrap,.top .wrap{flex-wrap:wrap}
+ .nav{display:flex;flex-wrap:wrap;gap:12px 18px;width:100%;padding-bottom:12px}
+ .nav a:not(.btn){display:inline-flex!important}
+ .nav .menu{display:none!important}
+}
+@media(max-width:420px){.nav{font-size:.85rem}.nav .btn{min-height:42px;padding:0 14px}}
 </style>
 </head>
 <body>
@@ -196,6 +204,8 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
       <a href="#shop">Coffee &amp; Tea</a>
       <a href="#">About</a>
       <a class="btn btn-red" href="#give">Give</a>
+      <a href="sponsor.html">Sponsors</a>
+      <a href="store.html">Store</a>
       <button class="menu" type="button" aria-expanded="false">Menu</button>
     </nav>
   </div>
@@ -297,7 +307,7 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
         <h2 id="shop-h" class="f">VCRA Coffee &amp; Tea</h2>
         <p>Coffee and tea under the VCRA name, with free local pickup.</p>
         <p>Blends, sizes, prices and pickup times will be listed here when they are ready.</p>
-        <a class="btn btn-ghost" href="#">Ask about Coffee &amp; Tea</a>
+        <a class="btn btn-ghost" href="store.html">Explore the store</a>
       </div>
     </div>
   </section>
@@ -307,7 +317,7 @@ legend{font-weight:700;margin-bottom:10px;padding:0}
   <div class="wrap">
     <div class="fb"><img src="assets/vcra-seal.png" alt="VCRA seal" width="70" height="70"><p><b>Veterans Community &amp; Resource Alliance, Inc.</b>Supporting veterans and families across Miami-Dade, Broward, Palm Beach and Monroe counties.</p></div>
     <div><h2>Contact</h2><ul><li><a href="tel:+13056139430">(305) 613-9430</a></li><li>Miramar, Florida</li></ul></div>
-    <div><h2>Take part</h2><ul><li><a href="#give">Give</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Sponsor</a></li><li><a href="#table">Events</a></li></ul></div>
+    <div><h2>Take part</h2><ul><li><a href="#give">Give</a></li><li><a href="#">Volunteer</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="#table">Events</a></li></ul></div>
     <div class="bar"><span><strong>Veterans Crisis Line:</strong> dial <a href="tel:988">988, then press 1</a>, or text <a href="sms:838255">838255</a>.</span><span>Direction C mockup. Draft proposal, not a live site.</span></div>
   </div>
 </footer>
